@@ -1,0 +1,16 @@
+<resources>
+<<<<<<< HEAD
+    <string name="app_name_mouad">lab23</string>
+    <string name="etat_securite_mouad">Etat securite</string>
+    <string name="hello_jni_mouad">Hello JNI</string>
+    <string name="factorial_mouad">Factoriel</string>
+    <string name="status_suspicious_mouad">Etat securite : environnement suspect detecte</string>
+    <string name="function_disabled_mouad">Fonction native sensible desactivee</string>
+    <string name="calcul_blocked_mouad">Calcul natif bloque</string>
+    <string name="status_ok_mouad">Etat securite : OK</string>
+    <string name="factorial_result_mouad">Factoriel de 10 = %1$d</string>
+    <string name="factorial_error_mouad">Erreur factoriel</string>
+=======
+    <string name="app_name">JNI Mouad</string>
+>>>>>>> origin/main
+</resources>
