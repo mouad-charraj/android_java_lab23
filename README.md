@@ -1,58 +1,58 @@
-# JNIDemo Mouad
+# lab23
 
-Ce projet est un mini laboratoire Android en Java + C++ avec JNI.
+Application Android en Java avec integration JNI pour executer un controle natif simple avant d'autoriser certaines fonctions.
 
-## Idee du projet
+## Difference avec lab22
 
-L'application montre comment Java peut appeler du code natif C++ dans Android.  
-Le but est de comprendre le lien entre:
+Le `lab22` montrait surtout la communication entre Java et C++ avec JNI.
 
-- Android SDK
-- NDK
-- CMake
-- JNI
+Le `lab23` reprend cette base et ajoute une verification defensive avant l'execution de certaines fonctions natives.
 
-## Ce que fait l'application
+- `lab22` : JNI pour appeler et utiliser des fonctions natives
+- `lab23` : JNI avec controle de contexte avant execution
 
-L'activite principale appelle quatre fonctions natives:
+L'interface reste simple et proche du laboratoire precedent. La difference principale est dans la logique de securite.
 
-1. `helloFromJNI()` pour recevoir un message depuis le C++
-2. `factorial(int n)` pour calculer un factoriel dans le code natif
-3. `reverseString(String s)` pour inverser une chaine Java cote C++
-4. `sumArray(int[] values)` pour additionner un tableau d'entiers dans le natif
+## Fonctionnement
 
-## Structure simple
+`MainActivity` appelle `isDebugDetected()` depuis la bibliotheque native `native-lib`.
+
+- si aucun signal suspect n'est detecte, l'application affiche le message JNI et le resultat du factoriel
+- si un environnement suspect est detecte, l'application limite l'acces aux fonctions natives
+
+## Controle natif
+
+Le code C++ applique deux verifications :
+
+- un controle via `ptrace`
+- une lecture de `/proc/self/maps` pour rechercher quelques signatures connues
+
+## Ce qui est protege
+
+Ce laboratoire ne securise pas un compte utilisateur, un serveur ou des donnees reseau.
+
+La protection porte ici sur l'execution de certaines fonctions JNI internes :
+
+- `helloFromJNI()`
+- `factorial(int n)`
+
+Si un contexte suspect est detecte, l'application bloque logiquement ces traitements et adapte son affichage.
+
+## Fonctions JNI
+
+- `isDebugDetected()`
+- `helloFromJNI()`
+- `factorial(int n)`
+
+## Fichiers principaux
 
 - `app/src/main/java/com/example/jnidemo/MainActivity.java`
-  contient les declarations `native` et l'affichage des resultats
 - `app/src/main/cpp/native-lib.cpp`
-  contient les implementations JNI
 - `app/src/main/cpp/CMakeLists.txt`
-  decrit la compilation de la bibliotheque partagee
+- `app/src/main/res/layout/activity_main.xml`
 
-## Rappel important
+## Resultat attendu
 
-Le chargement natif se fait avec:
-
-```java
-System.loadLibrary("native-lib");
-```
-
-Le nom doit correspondre a la bibliotheque compilee par CMake.
-
-## Resultats attendus
-
-- message Hello depuis le C++
-- factoriel de 10
-- chaine inversee
-- somme d'un tableau
-
-## Points JNI utiles
-
-- `JNIEnv*` permet d'utiliser les fonctions JNI
-- `GetStringUTFChars` et `ReleaseStringUTFChars` servent pour les `String`
-- `GetIntArrayElements` et `ReleaseIntArrayElements` servent pour les tableaux
-- une mauvaise signature JNI peut provoquer `UnsatisfiedLinkError`
-
-
-
+- `Etat securite : OK` en execution normale
+- affichage des fonctions JNI si aucun signal suspect n'est releve
+- limitation des fonctions natives si un contexte suspect est detecte
