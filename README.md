@@ -56,3 +56,9 @@ Si un contexte suspect est detecte, l'application bloque logiquement ces traitem
 - `Etat securite : OK` en execution normale
 - affichage des fonctions JNI si aucun signal suspect n'est releve
 - limitation des fonctions natives si un contexte suspect est detecte
+
+
+
+
+https://github.com/user-attachments/assets/8bf4f97b-05d7-41e7-b9fb-c72468f1bbbf
+
